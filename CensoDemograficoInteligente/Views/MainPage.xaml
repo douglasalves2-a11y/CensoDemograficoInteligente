@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:CensoDemograficoInteligente.Models"
+             x:Class="CensoDemograficoInteligente.Views.MainPage"
+             Title="Nomes mais comuns - Censo 2022">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+
+            <Picker x:Name="PickerEstado" Title="Selecione o estado"
+                    SelectedIndexChanged="OnEstadoChanged" />
+
+            <Picker x:Name="PickerMunicipio" Title="Município (opcional)"
+                    IsEnabled="False" SelectedIndexChanged="OnMunicipioChanged" />
+
+            <HorizontalStackLayout Spacing="10">
+                <ActivityIndicator x:Name="Loading" IsRunning="False" />
+                <Label x:Name="LblStatus" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Label Text="Homens" FontAttributes="Bold" FontSize="18" Margin="0,8,0,0" />
+            <CollectionView x:Name="ListaHomens" HeightRequest="340" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:NomeFrequencia">
+                        <Grid ColumnDefinitions="40,*,Auto" Padding="2,4">
+                            <Label Text="{Binding Posicao}" />
+                            <Label Grid.Column="1" Text="{Binding Nome}" />
+                            <Label Grid.Column="2" Text="{Binding FrequenciaTexto}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Mulheres" FontAttributes="Bold" FontSize="18" Margin="0,8,0,0" />
+            <CollectionView x:Name="ListaMulheres" HeightRequest="340" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:NomeFrequencia">
+                        <Grid ColumnDefinitions="40,*,Auto" Padding="2,4">
+                            <Label Text="{Binding Posicao}" />
+                            <Label Grid.Column="1" Text="{Binding Nome}" />
+                            <Label Grid.Column="2" Text="{Binding FrequenciaTexto}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Sobrenomes" FontAttributes="Bold" FontSize="18" Margin="0,8,0,0" />
+            <CollectionView x:Name="ListaSobrenomes" HeightRequest="340" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:NomeFrequencia">
+                        <Grid ColumnDefinitions="40,*,Auto" Padding="2,4">
+                            <Label Text="{Binding Posicao}" />
+                            <Label Grid.Column="1" Text="{Binding Nome}" />
+                            <Label Grid.Column="2" Text="{Binding FrequenciaTexto}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
