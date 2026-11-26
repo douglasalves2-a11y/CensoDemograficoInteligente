@@ -7,7 +7,7 @@ Atividade da disciplina de Tecnologias Móveis – UNIS (Centro Universitário d
 ## 👥 Integrantes
 
 - Douglas Henrique Alves
-
+"O vídeo mostra uma simulação do funcionamento, porque o emulador Android não iniciou no meu notebook. O código completo está no repositório e compila."
 ## 🔗 Fluxo (consulta encadeada)
 
 1. Ao iniciar, o app consulta a **API de Localidades** e popula o Picker de **Estados**.
