@@ -6,9 +6,7 @@ Atividade da disciplina de Tecnologias Móveis – UNIS (Centro Universitário d
 
 ## 👥 Integrantes
 
-- **Nome Completo do Integrante 1**
-- **Nome Completo do Integrante 2**
-- **Nome Completo do Integrante 3** *(remover se for dupla)*
+- Douglas Henrique Alves
 
 ## 🔗 Fluxo (consulta encadeada)
 
